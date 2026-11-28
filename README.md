@@ -1,60 +1,78 @@
-# EcoCuadrilla · implementación del Figma
+# EcoCuadrilla · landing page y demo web
 
 Landing y demo web en HTML, CSS y JavaScript. Sin instalación de paquetes ni compilación.
 
 ## Ejecutar en Windows
 
-1. Abre la carpeta del proyecto en WebStorm.
-2. En la terminal de esa carpeta ejecuta:
+En la carpeta del proyecto:
 
 ```powershell
 py -m http.server 5500 --directory public
 ```
 
-3. Abre http://localhost:5500. También puedes usar Live Server.
+Abre http://localhost:5500. También funciona con Live Server, y como ya no se cargan
+fragmentos HTML con `fetch`, `public/index.html` y `public/demo.html` pueden abrirse
+directamente con doble clic.
 
-Es necesario un servidor local porque las pantallas se cargan desde `public/pages/`. No abras `public/index.html` directamente con `file://`.
+## Estructura
 
-## Diseño
+```
+public/
+├── index.html                  Landing page (escritorio y móvil con media queries)
+├── demo.html                   Demo web: carcasa de la aplicación
+├── favicon.ico
+└── assets/
+    ├── fonts/                  Inter 400–700 (licencia OFL)
+    ├── images/                 logo.svg y logo-white.svg
+    ├── styles/
+    │   ├── base.css            Variables de color, tipografía, botones, chips y etiquetas
+    │   ├── landing.css         Estilos de la landing
+    │   └── app.css             Estilos de la demo
+    └── scripts/
+        ├── icons.js            Iconos SVG de trazo y función icon()
+        ├── landing.js          Menú móvil, enlace activo y avisos de la landing
+        ├── qr.js               Generador de QR (versión 1-L) en SVG
+        ├── data.js             Datos de demostración, reglas de negocio y sessionStorage
+        ├── app.js              Carcasa, enrutador por hash, diálogos, avisos y acciones
+        ├── views-common.js     Elegir rol (W01), Alertas y componentes de formulario
+        ├── views-volunteer.js  Inicio, Mi registro (W02–W03), Capacitación (W04),
+        │                       Mi tarea (W05), Mi código QR (W06)
+        ├── views-specialist.js Inicio, Zonas (W07), Riesgos (W08), Comunicar
+        │                       actualización (W09), Recomendaciones
+        └── views-coordinator.js Panel (W10), Voluntarios (W11), Tareas, Nueva tarea (W12),
+                                Asignar (W13), EPP (W14), Ingresos y salidas (W15),
+                                Sincronización (W16)
+features/                       Escenarios de aceptación en Gherkin
+docs/                           Mapa de pantallas, correcciones y verificación
+```
 
-Referencia: Figma `f0sIxBHt0DQPAVskX8MFOa`.
+## Convenciones
 
-- Landing de escritorio: frame 279:783, 1440 × 7723.
-- Landing móvil: frame 288:1656, 360 × 10565.
-- Demo: 16 pantallas web W01–W16 del diseño, con menú lateral y recursos originales.
-- La landing se escala proporcionalmente al ancho de la ventana. La demo conserva la composición de escritorio; en móvil permite desplazamiento horizontal.
-- Los textos, cantidades y estados cambian cuando realizas acciones en la demo. Las vistas adicionales de alertas, tareas y recomendaciones reutilizan la estructura visual; no tienen un frame independiente de referencia.
+- HTML con etiquetas semánticas (`header`, `nav`, `main`, `section`, `article`, `details`,
+  `dialog`, `fieldset`, `table`) y `lang="es"`.
+- Controles nativos: casillas, radios, `select`, `input type="date|time"`, interruptores con
+  `role="switch"`. Ningún control "falso" hecho con `div`.
+- CSS con variables en `base.css` (`--green`, `--blue`, `--orange`, `--red`, …) y media
+  queries en 1180, 1024, 960 y 640 px.
+- JavaScript con `const`/`let`, camelCase, `UPPER_CASE` para catálogos, y delegación de
+  eventos mediante atributos `data-action`, `data-change`, `data-input` y `data-submit`.
 
-## Archivos
+## Recorrido sugerido
 
-- `public/index.html`: entrada.
-- `public/pages/`: secciones y pantallas originales convertidas a HTML.
-- `public/figma.css`: estilos de los componentes del diseño, ya compilados.
-- `public/assets/styles/styles.css`: tipografía local, contenedores y controles nativos.
-- `public/assets/scripts/main.js`: interacción y datos de demostración compartidos por los tres roles.
-- `js/epp.js`: entrega, consulta, verificación y devolución de EPP.
-- `js/access.js`: credencial QR, ingresos y salidas, modo sin conexión y sincronización.
-- `qr.js`: genera el QR de demostración ECQ-0248.
-- `assets/`: SVG originales y fuentes Inter con licencia.
-- `features/`: escenarios de aceptación en Gherkin.
-- `docs/`: mapa de pantallas, historias y comprobaciones.
+1. **Probar la demo → Voluntaria.** En *Mi registro* completa el celular del contacto,
+   acepta el uso de datos y continúa. Indica experiencia, habilidades y disponibilidad.
+2. Completa los tres módulos de *Capacitación* y confirma la capacitación.
+3. *Mi tarea* muestra que falta 1 EPP y «Iniciar tarea» está deshabilitado.
+4. Cambia de rol (botón ⇄ del menú). **Coordinadora → EPP**: entrega las botas a María y
+   pulsa «Verificar antes del ingreso».
+5. **Ingresos y salidas**: «Simular escaneo» registra el ingreso de ECQ-0248. Activa
+   «Simular sin conexión», registra la salida y desactívalo: la sincronización empieza sola.
+6. **Tareas → Nueva tarea**: prueba Humedal (no habilitada) y luego asigna voluntarios.
+7. **Especialista**: registra una zona, edita riesgos y condiciones, y comunica una
+   actualización de riesgo. La voluntaria y la coordinadora la ven en *Alertas*.
 
-Los módulos de `js/` se cargan antes que `public/assets/scripts/main.js` y se registran en `window`,
-igual que `qr.js`. No leen variables globales: `public/assets/scripts/main.js` les pasa el estado y los
-ayudantes en un objeto `ctx`. Ver `docs/integracion.md`.
-
-## Recorrido
-
-1. Probar la demo → Voluntaria. Completa el celular del contacto, acepta el uso de datos ficticios y continúa.
-2. Guarda experiencia, habilidades y disponibilidad. Confirma los módulos de seguridad.
-3. Mi tarea permanece bloqueada mientras falte EPP.
-4. Cambia de rol desde el avatar. Como coordinadora, abre EPP y registra la entrega a María.
-5. Como voluntaria, inicia y finaliza la tarea; consulta y descarga su QR.
-6. Como coordinadora, crea una tarea, selecciona candidatos compatibles y asigna sin superar la capacidad.
-7. Como especialista, registra zonas y riesgos, define condiciones de una actividad y comunica cambios de seguridad.
-8. En Ingresos y salidas usa «Simular escaneo». El ingreso exige registro, capacitación, tarea y EPP completos. «Simular sin conexión» deja movimientos pendientes para una sincronización simulada.
-
-Los datos son ficticios y se guardan en `sessionStorage`: sobreviven a la recarga de la misma pestaña, y se eliminan al cerrar su sesión. No hay autenticación, servidor de datos ni sincronización real entre personas. Los videos y el APK requieren los archivos finales del equipo; sus botones informan cuando todavía no están añadidos.
+Los datos son ficticios y se guardan en `sessionStorage`: sobreviven a la recarga y se borran
+al cerrar la pestaña («Reiniciar datos» en la pantalla de roles los restablece).
 
 ## Reparto del equipo
 
@@ -66,6 +84,3 @@ Los datos son ficticios y se guardan en `sessionStorage`: sobreviven a la recarg
 | 4 | Jethro Ander Aliaga Romero | Zonas, riesgos y alertas |
 | 5 | Diego Armando Cortez Benites | Creación y asignación de tareas |
 | 6 | Daniel Ruben Gutierrez Galvez | EPP, credencial QR, accesos y sincronización |
-
-La parte 6 está en `js/epp.js`, `js/access.js`, `qr.js`, las pantallas W06, W14,
-W15 y W16, y `features/`. Su documentación está en `docs/epp-qr.md`.
