@@ -3,23 +3,491 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>EcoCuadrilla</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EcoCuadrilla · Voluntariado seguro en emergencias ambientales</title>
+    <meta name="description" content="EcoCuadrilla conecta a voluntarios espontáneos, coordinadores de crisis y especialistas ambientales para registrar, capacitar y asignar tareas con seguridad, incluso sin Internet.">
     <meta name="theme-color" content="#0d47a1">
-    <link rel="stylesheet" href="figma.css">
-    <link rel="stylesheet" href="assets/styles/styles.css">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="assets/styles/base.css">
+    <link rel="stylesheet" href="assets/styles/landing.css">
 </head>
 
 <body>
-    <main id="app" aria-label="EcoCuadrilla"></main>
-    <dialog id="modal"></dialog>
-    <div id="toast" role="status" hidden></div>
-    <script src="qr.js"></script>
-    <script src="js/epp.js"></script>
-    <script src="js/access.js"></script>
-    <script src="assets/scripts/main.js"></script>
-    <script src="js/qa-fixes.js"></script>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <!-- ===================== Navegación ===================== -->
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="#inicio" aria-label="EcoCuadrilla, ir al inicio">
+                <img src="assets/images/logo.svg" alt="" width="43" height="48">
+                <span><b>Eco</b>Cuadrilla</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+                <svg data-icon="menu"></svg>
+            </button>
+            <nav class="site-nav" id="menu-principal" aria-label="Principal">
+                <ul class="site-nav__links">
+                    <li><a href="#inicio" aria-current="true">Inicio</a></li>
+                    <li><a href="#para-quien">Para quién</a></li>
+                    <li><a href="#como-funciona">Cómo funciona</a></li>
+                    <li><a href="#funcionalidades">Funcionalidades</a></li>
+                    <li><a href="#preguntas">Preguntas</a></li>
+                </ul>
+                <div class="site-nav__actions">
+                    <button class="btn btn--outline" type="button" data-download>Descargar app</button>
+                    <a class="btn btn--primary" href="demo.html">Probar la demo</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido">
+        <!-- ===================== Hero ===================== -->
+        <section class="hero" id="inicio" aria-labelledby="hero-title">
+            <div class="container hero__inner">
+                <div class="hero__copy">
+                    <p class="pill"><svg data-icon="shield"></svg>Voluntariado seguro en emergencias ambientales</p>
+                    <h1 id="hero-title">Cada voluntario en el lugar correcto, con la protección correcta</h1>
+                    <p class="hero__lead">EcoCuadrilla conecta a voluntarios espontáneos, coordinadores de crisis y especialistas ambientales para registrar, capacitar y asignar tareas con seguridad, incluso cuando no hay Internet.</p>
+                    <div class="hero__actions">
+                        <a class="btn btn--light btn--lg" href="demo.html">Probar la demo<svg data-icon="chevron-right"></svg></a>
+                        <button class="btn btn--outline-light btn--lg" type="button" data-download>Descargar app<svg data-icon="download"></svg></button>
+                    </div>
+                    <ul class="hero__facts">
+                        <li><svg data-icon="check-circle"></svg>Funciona sin conexión</li>
+                        <li><svg data-icon="check-circle"></svg>Ingreso con QR</li>
+                        <li><svg data-icon="check-circle"></svg>Hecha para exteriores</li>
+                    </ul>
+                </div>
+
+                <div class="hero__visual" aria-label="Vista previa de la aplicación móvil" role="img">
+                    <!-- Teléfono del voluntario -->
+                    <div class="phone phone--front" aria-hidden="true">
+                        <div class="phone__screen">
+                            <div class="phone__status"><span>9:41</span><span class="phone__signal"></span></div>
+                            <div class="phone__bar"><strong>Mi tarea</strong><svg data-icon="bell"></svg></div>
+                            <div class="phone__body">
+                                <div class="m-card m-card--float">
+                                    <span class="badge badge--blue">Asignada · por iniciar</span>
+                                    <p class="m-title">Limpieza de arena</p>
+                                    <p class="m-line"><svg data-icon="pin"></svg>Playa Costa Azul · sector norte</p>
+                                    <p class="m-line"><svg data-icon="clock"></svg>Hoy · 09:30 – 12:30</p>
+                                    <p class="m-link">Ver zona y riesgos <svg data-icon="chevron-right"></svg></p>
+                                </div>
+                                <p class="m-section">Requisitos para iniciar</p>
+                                <ul class="m-list">
+                                    <li><svg data-icon="check-circle" class="ok"></svg><div><b>Capacitación de seguridad</b><small>Completada el 30 sep, 18:20</small></div></li>
+                                    <li><svg data-icon="check-circle" class="ok"></svg><div><b>Experiencia</b><small>Esta tarea no requiere experiencia</small></div></li>
+                                    <li><svg data-icon="alert" class="warn"></svg><div><b>EPP · 2 de 3 recibidos</b><small>Pide tus botas al coordinador</small>
+                                        <span class="m-tags"><span class="badge badge--green">Guantes</span><span class="badge badge--green">Mascarilla N95</span><span class="badge badge--orange">Botas de jebe</span></span></div></li>
+                                </ul>
+                            </div>
+                            <nav class="phone__tabs"><span><svg data-icon="home"></svg>Inicio</span><span class="is-active"><svg data-icon="clipboard"></svg>Mi tarea</span><span><svg data-icon="map"></svg>Zonas</span><span><svg data-icon="bell"></svg>Alertas</span></nav>
+                        </div>
+                    </div>
+                    <!-- Teléfono de la coordinadora -->
+                    <div class="phone phone--back" aria-hidden="true">
+                        <div class="phone__screen">
+                            <div class="phone__status"><span>9:41</span><span class="phone__signal"></span></div>
+                            <div class="phone__bar"><strong>Hola, Rosa</strong><svg data-icon="bell"></svg></div>
+                            <div class="phone__body">
+                                <div class="m-card m-card--float m-row">
+                                    <div><b class="m-green">Derrame de crudo</b><small>Ventanilla · día 3 · 12:45</small></div>
+                                    <span class="badge badge--green">En línea</span>
+                                </div>
+                                <p class="m-section m-row">Resumen de voluntarios <small>71 registrados</small></p>
+                                <div class="m-stats">
+                                    <div><b class="m-green">18</b><small>Disponibles</small></div>
+                                    <div><b class="m-blue">32</b><small>Asignados</small></div>
+                                    <div><b class="m-green">21</b><small>Activos en zona</small></div>
+                                </div>
+                                <div class="m-actions"><span class="m-btn"><svg data-icon="scan"></svg>Escanear QR</span><span class="m-btn m-btn--outline"><svg data-icon="plus"></svg>Nueva tarea</span></div>
+                                <p class="m-section">Zonas que requieren atención</p>
+                                <div class="m-card m-zone"><span class="m-zone__icon m-zone__icon--red"><svg data-icon="map"></svg></span><div><b>Bahía Blanca</b><span class="badge badge--red">No apta</span><small>Evacuada 12:30 · 0 dentro</small></div><svg data-icon="chevron-right"></svg></div>
+                                <div class="m-card m-zone"><span class="m-zone__icon m-zone__icon--orange"><svg data-icon="map"></svg></span><div><b>Playa Costa Azul</b><span class="badge badge--orange">Restringida</span><small>21 dentro · riesgo alto</small></div><svg data-icon="chevron-right"></svg></div>
+                            </div>
+                            <nav class="phone__tabs"><span class="is-active"><svg data-icon="home"></svg>Inicio</span><span><svg data-icon="users"></svg>Voluntarios</span><span><svg data-icon="clipboard"></svg>Tareas</span><span><svg data-icon="map"></svg>Zonas</span><span><svg data-icon="bell"></svg>Alertas</span></nav>
+                        </div>
+                    </div>
+                    <div class="toast-card toast-card--entry" aria-hidden="true">
+                        <span class="toast-card__icon"><svg data-icon="log-in"></svg></span>
+                        <div><b>Ingreso registrado</b><small>María Quispe · Playa Costa Azul · 09:12</small></div>
+                    </div>
+                    <div class="toast-card toast-card--offline" aria-hidden="true">
+                        <span class="toast-card__icon toast-card__icon--orange"><svg data-icon="wifi-off"></svg></span>
+                        <div><b>Sin conexión</b><small>3 registros en cola · se enviarán solos</small></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== El problema ===================== -->
+        <section class="section section--mint" aria-labelledby="problema-title">
+            <div class="container">
+                <div class="problem">
+                    <div class="problem__copy">
+                        <p class="eyebrow">El problema</p>
+                        <h2 id="problema-title" class="section-title section-title--left">Cuando muchos voluntarios llegan a la vez, el papel no alcanza</h2>
+                        <p>En enero de 2022, tras el derrame de petróleo de la refinería La Pampilla en Ventanilla, muchas personas llegaron por su cuenta a limpiar las playas. La coordinación dependía de listas en papel, llamadas y mensajes, y no siempre se sabía quién estaba dentro de cada zona ni con qué protección.</p>
+                    </div>
+                    <ul class="problem__list">
+                        <li class="card problem-card"><span class="icon-tile icon-tile--red"><svg data-icon="clipboard"></svg></span><div><h3>Registros que se pierden</h3><p>Con listas en papel y llamadas nadie sabe con certeza quién está dentro de la zona ni a qué hora salió.</p></div></li>
+                        <li class="card problem-card"><span class="icon-tile icon-tile--red"><svg data-icon="helmet"></svg></span><div><h3>Voluntarios sin preparación ni EPP</h3><p>Personas que entran a zonas con crudo sin capacitación básica ni el equipo de protección necesario.</p></div></li>
+                        <li class="card problem-card"><span class="icon-tile icon-tile--red"><svg data-icon="alert"></svg></span><div><h3>Avisos que no llegan a tiempo</h3><p>Los cambios de riesgo se comunican de boca en boca y llegan tarde a quienes ya están en la playa.</p></div></li>
+                    </ul>
+                </div>
+                <article class="card solution">
+                    <div class="solution__copy">
+                        <p class="eyebrow">Nuestra solución</p>
+                        <h3>Una sola app que conecta a los tres roles de la emergencia</h3>
+                        <p>Cada persona ve lo que necesita: el voluntario su tarea, el coordinador el estado de la operación y el especialista las condiciones de cada zona.</p>
+                    </div>
+                    <ul class="solution__list">
+                        <li><span class="icon-tile icon-tile--round"><svg data-icon="shield"></svg></span><h4>Más seguridad</h4><p>Nadie entra a una zona sin capacitación ni EPP verificado.</p></li>
+                        <li><span class="icon-tile icon-tile--round"><svg data-icon="users"></svg></span><h4>Mejor coordinación</h4><p>Tareas asignadas según la experiencia y los requisitos de cada zona.</p></li>
+                        <li><span class="icon-tile icon-tile--round"><svg data-icon="log-in"></svg></span><h4>Trazabilidad total</h4><p>Ingresos y salidas con QR: sabes quién está dentro en todo momento.</p></li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===================== Para quién ===================== -->
+        <section class="section" id="para-quien" aria-labelledby="roles-title">
+            <div class="container">
+                <header class="section-head">
+                    <p class="eyebrow">Para quién</p>
+                    <h2 id="roles-title" class="section-title">Un equipo, tres roles conectados</h2>
+                    <p>Elige un rol y prueba la demo web con una emergencia simulada en Ventanilla.</p>
+                </header>
+                <div class="roles">
+                    <article class="card role-card">
+                        <div class="role-card__preview" aria-hidden="true">
+                            <div class="mini-phone">
+                                <div class="phone__status"><span>9:41</span><span class="phone__signal"></span></div>
+                                <div class="phone__bar"><strong>Mi tarea</strong><svg data-icon="bell"></svg></div>
+                                <div class="phone__body">
+                                    <div class="m-card m-card--float">
+                                        <span class="badge badge--blue">Asignada · por iniciar</span>
+                                        <p class="m-title">Limpieza de arena</p>
+                                        <p class="m-line"><svg data-icon="pin"></svg>Playa Costa Azul · sector norte</p>
+                                        <p class="m-line"><svg data-icon="clock"></svg>Hoy · 09:30 – 12:30</p>
+                                        <p class="m-link">Ver zona y riesgos <svg data-icon="chevron-right"></svg></p>
+                                    </div>
+                                    <p class="m-section">Requisitos para iniciar</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="role-card__body">
+                            <h3>Voluntario espontáneo</h3>
+                            <p>Llega a la emergencia y quiere ayudar de forma segura.</p>
+                            <ul class="check-list">
+                                <li><svg data-icon="check"></svg>Crea su perfil con su experiencia</li>
+                                <li><svg data-icon="check"></svg>Completa una capacitación visual</li>
+                                <li><svg data-icon="check"></svg>Consulta su tarea, su zona y el EPP necesario</li>
+                                <li><svg data-icon="check"></svg>Ingresa y sale con su código QR</li>
+                            </ul>
+                            <a class="btn btn--outline btn--block" href="demo.html?rol=voluntario">Probar como voluntario<svg data-icon="chevron-right"></svg></a>
+                        </div>
+                    </article>
+                    <article class="card role-card">
+                        <div class="role-card__preview" aria-hidden="true">
+                            <div class="mini-phone">
+                                <div class="phone__status"><span>9:41</span><span class="phone__signal"></span></div>
+                                <div class="phone__bar"><svg data-icon="arrow-left"></svg><strong>Playa Costa Azul</strong></div>
+                                <div class="mini-tabs"><span>Resumen</span><span class="is-active">Riesgos</span><span>Actividades</span></div>
+                                <div class="phone__body">
+                                    <p class="m-row"><span class="badge badge--red">Riesgo alto</span><small>Actualizado hoy 07:45</small></p>
+                                    <p class="m-section">4 riesgos activos · 1 resuelto hoy</p>
+                                    <div class="m-card m-zone"><span class="m-zone__icon m-zone__icon--red"><svg data-icon="droplet"></svg></span><div><b>Crudo en arena</b><small>Contacto y vapores tóxicos</small></div><span class="badge badge--red">Alto</span></div>
+                                    <div class="m-card m-zone"><span class="m-zone__icon m-zone__icon--red"><svg data-icon="waves"></svg></span><div><b>Oleaje fuerte</b><small>Prohibido ingresar al mar</small></div><span class="badge badge--red">Alto</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="role-card__body">
+                            <h3>Especialista ambiental</h3>
+                            <p>Evalúa las zonas y define cómo se puede trabajar en ellas.</p>
+                            <ul class="check-list">
+                                <li><svg data-icon="check"></svg>Registra zonas y su nivel de riesgo</li>
+                                <li><svg data-icon="check"></svg>Define actividades y experiencia requerida</li>
+                                <li><svg data-icon="check"></svg>Indica el EPP obligatorio</li>
+                                <li><svg data-icon="check"></svg>Comunica cambios de riesgo al instante</li>
+                            </ul>
+                            <a class="btn btn--outline btn--block" href="demo.html?rol=especialista">Probar como especialista<svg data-icon="chevron-right"></svg></a>
+                        </div>
+                    </article>
+                    <article class="card role-card">
+                        <div class="role-card__preview" aria-hidden="true">
+                            <div class="mini-phone">
+                                <div class="phone__status"><span>9:41</span><span class="phone__signal"></span></div>
+                                <div class="phone__bar"><strong>Grupos activos</strong></div>
+                                <div class="phone__body">
+                                    <div class="m-card m-card--float">
+                                        <p class="m-row"><b>Distribución por zona</b><small>41 en campo</small></p>
+                                        <ul class="m-bars">
+                                            <li><span>Costa Azul</span><i style="--w:100%"></i><b>21</b></li>
+                                            <li><span>Playa Cavero</span><i style="--w:66%"></i><b>14</b></li>
+                                            <li><span>Playa Márquez</span><i style="--w:30%"></i><b>6</b></li>
+                                            <li><span>Bahía Blanca</span><i style="--w:0%"></i><b>0</b></li>
+                                            <li><span>Humedal</span><i style="--w:0%"></i><b>0</b></li>
+                                        </ul>
+                                        <p class="m-alert"><svg data-icon="alert"></svg>Bahía Blanca y Humedal sin voluntarios</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="role-card__body">
+                            <h3>Coordinador de crisis</h3>
+                            <p>Organiza a las personas y controla quién está en cada zona.</p>
+                            <ul class="check-list">
+                                <li><svg data-icon="check"></svg>Crea tareas y las asocia a una zona</li>
+                                <li><svg data-icon="check"></svg>Asigna voluntarios que cumplen los requisitos</li>
+                                <li><svg data-icon="check"></svg>Entrega y verifica el EPP</li>
+                                <li><svg data-icon="check"></svg>Registra ingresos y salidas, incluso sin señal</li>
+                            </ul>
+                            <a class="btn btn--outline btn--block" href="demo.html?rol=coordinador">Probar como coordinador<svg data-icon="chevron-right"></svg></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== Cómo funciona ===================== -->
+        <section class="section section--mint" id="como-funciona" aria-labelledby="pasos-title">
+            <div class="container">
+                <header class="section-head">
+                    <p class="eyebrow">Cómo funciona</p>
+                    <h2 id="pasos-title" class="section-title">Del registro a la zona en cinco pasos</h2>
+                    <p>Así vive el proceso un voluntario espontáneo desde que llega a la emergencia.</p>
+                </header>
+                <ol class="steps">
+                    <li class="step"><span class="step__num">1</span><div class="card step__card"><span class="icon-tile icon-tile--round"><svg data-icon="user"></svg></span><h3>Regístrate</h3><p>Crea tu perfil con tus datos, experiencia, habilidades y disponibilidad.</p></div></li>
+                    <li class="step"><span class="step__num">2</span><div class="card step__card"><span class="icon-tile icon-tile--round"><svg data-icon="cap"></svg></span><h3>Capacítate</h3><p>Revisa los módulos visuales de seguridad y confirma que los completaste.</p></div></li>
+                    <li class="step"><span class="step__num">3</span><div class="card step__card"><span class="icon-tile icon-tile--round"><svg data-icon="clipboard"></svg></span><h3>Recibe tu tarea</h3><p>El coordinador te asigna una tarea y una zona según tu experiencia.</p></div></li>
+                    <li class="step"><span class="step__num">4</span><div class="card step__card"><span class="icon-tile icon-tile--round"><svg data-icon="helmet"></svg></span><h3>Recoge tu EPP</h3><p>Se verifica que tengas todo el equipo de protección que exige la tarea.</p></div></li>
+                    <li class="step"><span class="step__num">5</span><div class="card step__card"><span class="icon-tile icon-tile--round"><svg data-icon="qr"></svg></span><h3>Ingresa con tu QR</h3><p>Escanean tu código al entrar y al salir, incluso sin señal.</p></div></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ===================== Funcionalidades ===================== -->
+        <section class="section" id="funcionalidades" aria-labelledby="func-title">
+            <div class="container">
+                <header class="section-head">
+                    <p class="eyebrow">Funcionalidades</p>
+                    <h2 id="func-title" class="section-title">Todo lo que la operación necesita</h2>
+                    <p>Ocho módulos que cubren la participación voluntaria de principio a fin.</p>
+                </header>
+                <ul class="features">
+                    <li class="card feature"><span class="icon-tile"><svg data-icon="user"></svg></span><h3>Registro y perfil</h3><p>Datos, experiencia, habilidades y disponibilidad de cada voluntario en un solo lugar.</p><p class="feature__tags"><span class="badge badge--gray">Voluntario</span><span class="badge badge--gray">Coordinador</span></p></li>
+                    <li class="card feature"><span class="icon-tile"><svg data-icon="cap"></svg></span><h3>Capacitación de seguridad</h3><p>Módulos visuales y recomendaciones que el voluntario confirma antes de ingresar.</p><p class="feature__tags"><span class="badge badge--gray">Voluntario</span><span class="badge badge--gray">Especialista</span></p></li>
+                    <li class="card feature"><span class="icon-tile"><svg data-icon="map"></svg></span><h3>Zonas y riesgos</h3><p>Zonas afectadas con nivel de riesgo, actividades permitidas y experiencia requerida.</p><p class="feature__tags"><span class="badge badge--gray">Especialista</span></p></li>
+                    <li class="card feature"><span class="icon-tile"><svg data-icon="clipboard"></svg></span><h3>Tareas y asignación</h3><p>Tareas asociadas a una zona y asignadas solo a quienes cumplen los requisitos.</p><p class="feature__tags"><span class="badge badge--gray">Coordinador</span><span class="badge badge--gray">Voluntario</span></p></li>
+                    <li class="card feature"><span class="icon-tile"><svg data-icon="helmet"></svg></span><h3>Equipos de protección</h3><p>Entrega, verificación y devolución de EPP según el riesgo de cada actividad.</p><p class="feature__tags"><span class="badge badge--gray">Coordinador</span><span class="badge badge--gray">Especialista</span></p></li>
+                    <li class="card feature"><span class="icon-tile"><svg data-icon="qr"></svg></span><h3>Ingreso y salida con QR</h3><p>Cada voluntario tiene su código: sabes quién está dentro de cada zona y desde cuándo.</p><p class="feature__tags"><span class="badge badge--gray">Coordinador</span><span class="badge badge--gray">Voluntario</span></p></li>
+                    <li class="card feature"><span class="icon-tile"><svg data-icon="chart"></svg></span><h3>Monitoreo de la operación</h3><p>Resumen de voluntarios, grupos activos, avance de tareas y estado de las zonas.</p><p class="feature__tags"><span class="badge badge--gray">Coordinador</span></p></li>
+                    <li class="card feature"><span class="icon-tile"><svg data-icon="bell"></svg></span><h3>Alertas y avisos</h3><p>Cambios de tarea, de zona o de riesgo que llegan al instante a quien corresponde.</p><p class="feature__tags"><span class="badge badge--gray">Voluntario</span><span class="badge badge--gray">Especialista</span></p></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===================== Modo sin conexión ===================== -->
+        <section class="section section--mint" id="sin-conexion" aria-labelledby="offline-title">
+            <div class="container">
+                <div class="offline">
+                    <div class="offline__copy">
+                        <p class="eyebrow eyebrow--light">Modo sin conexión</p>
+                        <h2 id="offline-title">En la playa no siempre hay señal. EcoCuadrilla sigue funcionando.</h2>
+                        <p class="offline__lead">Las funciones críticas trabajan sin Internet y se ponen al día solas cuando vuelve la conexión.</p>
+                        <ul class="offline__list">
+                            <li><span class="icon-tile icon-tile--glass"><svg data-icon="wifi-off"></svg></span><div><h3>Consulta sin conexión</h3><p>Tu tarea, tu zona y las indicaciones de seguridad quedan guardadas en el teléfono.</p></div></li>
+                            <li><span class="icon-tile icon-tile--glass"><svg data-icon="clock"></svg></span><div><h3>Registros en cola</h3><p>Los ingresos y salidas se guardan en el dispositivo mientras no hay Internet.</p></div></li>
+                            <li><span class="icon-tile icon-tile--glass"><svg data-icon="refresh"></svg></span><div><h3>Sincronización automática</h3><p>Al volver la señal se envía todo; si algo falla, se reintenta sin perder datos.</p></div></li>
+                        </ul>
+                    </div>
+                    <div class="offline__visual" aria-hidden="true">
+                        <div class="phone phone--offline-a">
+                            <div class="phone__screen">
+                                <div class="phone__status"><span>9:41</span><span class="phone__signal"></span></div>
+                                <p class="phone__offline-banner"><svg data-icon="wifi-off"></svg>Sin conexión · datos guardados a las 08:40</p>
+                                <div class="phone__bar"><strong>Mi tarea</strong><svg data-icon="bell"></svg></div>
+                                <div class="phone__body">
+                                    <div class="m-card m-card--float">
+                                        <span class="badge badge--blue">En ejecución</span>
+                                        <p class="m-title">Limpieza de arena</p>
+                                        <p class="m-line"><svg data-icon="pin"></svg>Playa Costa Azul · sector norte</p>
+                                        <p class="m-line"><svg data-icon="clock"></svg>Hoy · 09:30 – 12:30</p>
+                                    </div>
+                                    <p class="m-section">Indicaciones básicas</p>
+                                    <ul class="m-list m-list--boxed">
+                                        <li><svg data-icon="helmet"></svg><div><small class="m-dark">Usa guantes, mascarilla y botas todo el tiempo</small></div></li>
+                                        <li><svg data-icon="waves"></svg><div><small class="m-dark">No ingreses al mar: oleaje fuerte</small></div></li>
+                                        <li><svg data-icon="flag"></svg><div><small class="m-dark">Punto seguro: caseta de salvavidas norte</small></div></li>
+                                    </ul>
+                                    <div class="m-dashed"><svg data-icon="map"></svg><div><b>Mapa de la zona no disponible</b><small>No se guardó antes de perder la conexión.</small></div></div>
+                                    <span class="m-btn m-btn--outline m-btn--block"><svg data-icon="qr"></svg>Ver mi código QR</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="phone phone--offline-b">
+                            <div class="phone__screen">
+                                <div class="phone__status"><span>9:41</span><span class="phone__signal"></span></div>
+                                <div class="phone__bar"><svg data-icon="arrow-left"></svg><strong>Sincronización</strong></div>
+                                <div class="phone__body">
+                                    <p class="m-line m-line--top"><svg data-icon="check-circle" class="ok"></svg><span><b>Conexión restablecida</b><br>Sincronizando tus registros de forma segura.</span></p>
+                                    <div class="m-card">
+                                        <p class="m-row"><b>Enviando registros</b><b class="m-green">5 de 7</b></p>
+                                        <span class="m-progress"><i style="--w:71%"></i></span>
+                                        <small>Mantén la app abierta hasta terminar.</small>
+                                    </div>
+                                    <ul class="m-sync">
+                                        <li><div><b>Renato Gómez</b><small>Salida · 12:58</small></div><span class="badge badge--green">Enviado</span></li>
+                                        <li><div><b>Diego Salazar</b><small>Ingreso · 12:47</small></div><span class="badge badge--green">Enviado</span></li>
+                                        <li><div><b>Ana Torres</b><small>Salida · 12:31</small></div><span class="badge badge--blue">Enviando</span></li>
+                                        <li><div><b>Jorge Huamán</b><small>Ingreso · 12:05</small></div><span class="badge badge--red">No enviado</span></li>
+                                    </ul>
+                                    <p class="m-warning"><svg data-icon="alert"></svg><span><b>1 registro no se pudo enviar</b><br>Se conserva en el dispositivo y se reintentará.</span></p>
+                                    <span class="m-btn m-btn--block">Reintentar pendientes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== Videos ===================== -->
+        <section class="section" id="videos" aria-labelledby="videos-title">
+            <div class="container">
+                <header class="section-head">
+                    <p class="eyebrow">En video</p>
+                    <h2 id="videos-title" class="section-title">Conoce EcoCuadrilla y al equipo</h2>
+                    <p>Mira cómo funciona el producto en una emergencia y conoce a quienes lo diseñaron.</p>
+                </header>
+                <div class="videos">
+                    <article class="video">
+                        <div class="video__frame">
+                            <iframe src="https://www.youtube-nocookie.com/embed/ugWBUt9CXgk" title="About the Product · EcoCuadrilla" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <h3>EcoCuadrilla en una emergencia real</h3>
+                        <p>Cómo se registra, capacita, asigna y protege a los voluntarios, paso a paso.</p>
+                    </article>
+                    <article class="video">
+                        <button class="video__frame video__placeholder" type="button" data-team-video aria-label="Reproducir el video About the Team">
+                            <span class="brand brand--sm brand--light"><img src="assets/images/logo-white.svg" alt="" width="29" height="32"><span>EcoCuadrilla</span></span>
+                            <span class="video__play"><svg data-icon="play"></svg></span>
+                            <span class="video__team" aria-hidden="true">
+                                <span><svg data-icon="user"></svg></span><span><svg data-icon="users"></svg></span><span><svg data-icon="briefcase"></svg></span><span><svg data-icon="cap"></svg></span><span><svg data-icon="user"></svg></span>
+                            </span>
+                            <span class="video__label">About the Team</span>
+                        </button>
+                        <h3>Detrás de EcoCuadrilla</h3>
+                        <p>El proceso de diseño, las entrevistas con usuarios y lo que aprendió el equipo.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== Llamado a la acción ===================== -->
+        <section class="cta" aria-labelledby="cta-title">
+            <div class="container cta__inner">
+                <img class="cta__logo" src="assets/images/logo.svg" alt="" width="86" height="96">
+                <h2 id="cta-title">¿Listo para organizar a tu cuadrilla?</h2>
+                <p>Prueba la demo web con cualquiera de los tres roles o descarga la app para Android.</p>
+                <div class="cta__actions">
+                    <a class="btn btn--light" href="demo.html">Probar la demo<svg data-icon="chevron-right"></svg></a>
+                    <button class="btn btn--outline-light" type="button" data-download>Descargar para Android<svg data-icon="download"></svg></button>
+                </div>
+                <p class="cta__note">La demo usa datos simulados: no necesitas crear una cuenta.</p>
+            </div>
+        </section>
+
+        <!-- ===================== Preguntas frecuentes ===================== -->
+        <section class="section section--mint" id="preguntas" aria-labelledby="faq-title">
+            <div class="container faq">
+                <div class="faq__intro">
+                    <p class="eyebrow">Preguntas frecuentes</p>
+                    <h2 id="faq-title" class="section-title section-title--left">Resolvemos tus dudas antes de llegar a la zona</h2>
+                    <p>¿No encuentras lo que buscas? Escríbenos y te respondemos lo antes posible.</p>
+                    <a class="card contact-card" href="mailto:hola@ecocuadrilla.pe">
+                        <span class="icon-tile icon-tile--round"><svg data-icon="mail"></svg></span>
+                        <span><small>Escríbenos</small><b>hola@ecocuadrilla.pe</b></span>
+                    </a>
+                </div>
+                <div class="card faq__list">
+                    <details name="faq" open>
+                        <summary>¿Necesito experiencia previa para ser voluntario?<svg data-icon="chevron-down"></svg></summary>
+                        <p>No. Al registrarte indicas si tienes experiencia. Si no la tienes, igual puedes participar: el coordinador te asignará tareas que no la requieran, según lo que el especialista defina para cada zona.</p>
+                    </details>
+                    <details name="faq">
+                        <summary>¿Qué pasa si no tengo señal en la zona?<svg data-icon="chevron-down"></svg></summary>
+                        <p>Tu tarea, tu zona, las indicaciones básicas y tu código QR quedan guardados en el teléfono. Los ingresos y salidas se guardan en el dispositivo y se sincronizan solos cuando vuelve la conexión.</p>
+                    </details>
+                    <details name="faq">
+                        <summary>¿Quién decide si una zona es segura?<svg data-icon="chevron-down"></svg></summary>
+                        <p>El especialista ambiental evalúa los riesgos y define el estado de la zona, las actividades permitidas, la experiencia requerida y el EPP obligatorio.</p>
+                    </details>
+                    <details name="faq">
+                        <summary>¿Para qué sirve mi código QR?<svg data-icon="chevron-down"></svg></summary>
+                        <p>Te identifica ante el coordinador para registrar tu ingreso y tu salida de cada zona de trabajo. Está disponible aunque no tengas conexión.</p>
+                    </details>
+                    <details name="faq">
+                        <summary>¿Qué equipo de protección necesito?<svg data-icon="chevron-down"></svg></summary>
+                        <p>Depende de la actividad y del nivel de riesgo. El especialista establece el EPP obligatorio y el coordinador verifica la entrega antes de tu ingreso.</p>
+                    </details>
+                    <details name="faq">
+                        <summary>¿EcoCuadrilla reemplaza a las autoridades?<svg data-icon="chevron-down"></svg></summary>
+                        <p>No. Es una propuesta académica para apoyar la coordinación del voluntariado. Las autoridades conservan sus responsabilidades.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== Pie de página ===================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__grid">
+                <div>
+                    <a class="brand brand--sm brand--light" href="#inicio"><img src="assets/images/logo-white.svg" alt="" width="29" height="32"><span>EcoCuadrilla</span></a>
+                    <p class="site-footer__tagline">Organización y seguridad para el voluntariado en emergencias ambientales.</p>
+                </div>
+                <nav aria-label="Producto">
+                    <h2>Producto</h2>
+                    <ul>
+                        <li><a href="#para-quien">Para quién</a></li>
+                        <li><a href="#como-funciona">Cómo funciona</a></li>
+                        <li><a href="#funcionalidades">Funcionalidades</a></li>
+                        <li><a href="#sin-conexion">Modo sin conexión</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Recursos">
+                    <h2>Recursos</h2>
+                    <ul>
+                        <li><a href="demo.html">Probar la demo</a></li>
+                        <li><a href="#videos">Video del producto</a></li>
+                        <li><a href="#videos">Video del equipo</a></li>
+                        <li><a href="#preguntas">Preguntas frecuentes</a></li>
+                    </ul>
+                </nav>
+                <div>
+                    <h2>Contacto</h2>
+                    <ul>
+                        <li><a href="mailto:hola@ecocuadrilla.pe">hola@ecocuadrilla.pe</a></li>
+                        <li>Lima, Perú</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="site-footer__bottom">
+                <p>© 2026 EcoCuadrilla. Proyecto académico de la UPC.</p>
+                <p class="site-footer__legal"><a href="#preguntas">Accesibilidad</a><span aria-hidden="true">·</span><a href="#preguntas">Términos</a><span aria-hidden="true">·</span><a href="#preguntas">Privacidad</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="assets/scripts/icons.js"></script>
+    <script src="assets/scripts/landing.js"></script>
 </body>
 
 </html>
