@@ -154,7 +154,7 @@
     const t = v.taskId ? S.task(v.taskId) : null;
     const recs = S.state.records.filter((r) => r.volunteerId === v.id).sort((a, b) => b.at - a.at);
     const epp = S.state.equipmentHistory.filter((h) => h.volunteerId === v.id).sort((a, b) => b.at - a.at);
-    A.dialog({
+    A.dialog({ icon: 'user',
       title: 'Actividades de ' + v.short, subtitle: 'ID ' + v.code,
       body: '<h3 class="card__subtitle">Tarea</h3>' + (t ? '<p><b>' + esc(t.name) + '</b><br><span class="muted">' + esc(S.zone(t.zoneId).name) + ' · ' + esc(t.start) + ' – ' + esc(t.end) + ' · ' + esc(v.taskState || 'Asignada') + '</span></p>' : '<p class="muted">Sin tarea asignada.</p>') +
         '<h3 class="card__subtitle">Ingresos y salidas</h3>' + (recs.length ? '<ul class="timeline">' + recs.map((r) => '<li><span class="timeline__icon">' + icon(r.type === 'Ingreso' ? 'log-in' : 'log-out', 'icon--sm') + '</span><div><b>' + A.dayTime(r.at) + ' · ' + r.type + '</b><small>' + esc(S.zone(r.zoneId).name) + (r.synced ? '' : ' · por sincronizar') + '</small></div></li>').join('') + '</ul>' : '<p class="muted">Sin movimientos registrados.</p>') +
@@ -434,7 +434,7 @@
   A.on('epp-pick', (el) => { S.state.eppVolunteer = el.dataset.vol; ui.eppMsg = null; A.update(); });
   A.on('epp-choose', () => {
     const current = S.state.eppVolunteer;
-    A.dialog({
+    A.dialog({ icon: 'users',
       title: 'Cambiar voluntario', subtitle: 'Elige a quién entregas o verificas el EPP.',
       body: '<fieldset class="choice-list"><legend class="sr-only">Voluntarios</legend>' + S.state.volunteers.map((v) => '<label class="choice"><input type="radio" name="vol" value="' + v.id + '"' + (v.id === current ? ' checked' : '') + '><span class="avatar avatar--sm">' + A.initials(v.name) + '</span><span><b>' + esc(v.name) + '</b><small>' + (v.taskId ? esc(S.task(v.taskId).name) : 'Sin tarea asignada') + '</small></span></label>').join('') + '</fieldset>',
       submit: 'Seleccionar',
@@ -467,7 +467,7 @@
     if (!owned.length) { A.toast(v.short + ' no tiene EPP entregado.'); return; }
     if (v.taskState === 'En curso') { A.toast('No se puede registrar la devolución mientras la tarea está en curso.', 'error'); return; }
     if (v.inside) { A.toast('Registra primero la salida de la zona antes de la devolución.', 'error'); return; }
-    A.dialog({
+    A.dialog({ icon: 'package',
       title: 'Registrar devolución', subtitle: v.name,
       body: '<fieldset class="choice-list"><legend class="field__label">EPP que devuelve</legend>' + owned.map((id) => '<label class="choice"><input type="checkbox" name="items" value="' + id + '" checked><span><b>' + esc(S.eppItem(id).name) + '</b><small>' + esc(S.eppItem(id).size) + '</small></span></label>').join('') + '</fieldset>',
       submit: 'Registrar devolución',
@@ -484,7 +484,7 @@
   });
   A.on('epp-history', () => {
     const hist = S.state.equipmentHistory.slice().sort((a, b) => b.at - a.at);
-    A.dialog({
+    A.dialog({ icon: 'clock',
       title: 'Historial de EPP', subtitle: 'Entregas y devoluciones de esta sesión',
       body: hist.length ? '<ul class="timeline">' + hist.map((h) => '<li><span class="timeline__icon">' + icon('helmet', 'icon--sm') + '</span><div><b>' + A.dayTime(h.at) + ' · ' + h.type + ' · ' + esc(S.volunteer(h.volunteerId).short) + '</b><small>' + esc(h.items.join(', ')) + '</small></div></li>').join('') + '</ul>' : U.emptyState('helmet', 'Aún no hay movimientos', 'Las entregas y devoluciones que registres aparecerán aquí.'),
       cancel: 'Cerrar'
@@ -563,7 +563,7 @@
   A.on('access-scan', () => doScan(document.getElementById('f-code').value || 'ECQ-0248'));
   A.on('access-code', (form) => doScan(form.elements.code.value));
   A.on('access-codes', () => {
-    A.dialog({
+    A.dialog({ icon: 'qr',
       title: 'Códigos de prueba', subtitle: 'Copia uno en «Código del voluntario».',
       body: '<ul class="codes">' + S.state.volunteers.map((v) => '<li><code>' + v.code + '</code><span>' + esc(v.short) + '</span>' + (S.entryBlockers(v, ui.accessZone).length ? A.badge('No apto', 'red') : A.badge('Apto', 'green')) + '<button class="btn btn--ghost btn--sm" type="button" data-action="use-code" data-code="' + v.code + '">Usar</button></li>').join('') + '</ul>',
       cancel: 'Cerrar'

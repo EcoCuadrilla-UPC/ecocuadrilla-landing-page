@@ -70,7 +70,7 @@ body { background: var(--green-50); }
 .topbar__user small { display: block; font-size: 13px; opacity: .9; }
 
 /* ---------- Contenido ---------- */
-.view { flex: 1; width: 100%; max-width: 1280px; padding: 28px 32px 48px; outline: none; }
+.view { flex: 1; width: 100%; min-width: 0; padding: 28px 32px 48px; outline: none; }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 24px; }
 .page-head__crumb { font-size: 13px; color: var(--ink-2); margin-bottom: 4px; }
 .page-head__crumb a { color: var(--ink-2); }
@@ -536,6 +536,17 @@ button.person:hover b { color: var(--green); text-decoration: underline; }
 .dialog__head p { color: var(--ink-2); font-size: 14px; }
 .dialog__body { padding: 8px 24px; overflow-y: auto; }
 .dialog__foot { display: flex; justify-content: flex-end; gap: 12px; padding: 16px 24px 24px; }
+.dialog__titles { flex: 1; min-width: 0; }
+/* Diálogos con cabecera de marca (todos salvo «Comunicar actualización de riesgo») */
+.dialog--brand .dialog__head { align-items: center; gap: 14px; padding: 18px 20px 18px 24px; background: var(--blue); color: var(--white); }
+.dialog--brand .dialog__head h2 { font-size: 19px; line-height: 26px; color: var(--white); }
+.dialog--brand .dialog__head p { color: rgba(255, 255, 255, .85); font-size: 13px; }
+.dialog--brand .dialog__head .icon-btn { color: var(--white); }
+.dialog--brand .dialog__head .icon-btn:hover { background: rgba(255, 255, 255, .14); }
+.dialog__icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, .16); color: var(--white); }
+.dialog--brand .dialog__body { padding: 20px 24px 8px; }
+.dialog--brand .dialog__foot { margin-top: 12px; padding: 14px 24px; border-top: 1px solid var(--line); background: var(--gray-50); }
+.dialog--brand .card__subtitle { color: var(--green); }
 .choice-list { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .choice { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; }
 .choice:has(input:checked) { border-color: var(--green); background: var(--green-50); }
@@ -545,6 +556,37 @@ button.person:hover b { color: var(--green); text-decoration: underline; }
 .toast { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; z-index: 100; max-width: min(560px, calc(100% - 32px)); padding: 14px 20px; border-radius: 10px; background: var(--ink); color: var(--white); font-size: 14px; box-shadow: var(--shadow-lg); }
 .toast--error { background: #8e1b1b; }
 
+
+/* ---------- Campo de fecha en español y calendario ---------- */
+.datefield { position: relative; }
+.datefield__text { padding-right: 44px; }
+.datefield:has(.datefield__value.is-error) .datefield__text { border-color: var(--red); background: #fffafa; }
+.datefield__btn { position: absolute; right: 4px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--green-600); cursor: pointer; }
+.datefield__btn:hover, .datefield.is-open .datefield__btn { background: var(--green-50); }
+.datepicker { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; width: 296px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow-lg); }
+.datepicker--up { top: auto; bottom: calc(100% + 6px); }
+.datepicker__head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.datepicker__selects { flex: 1; display: flex; gap: 6px; justify-content: center; }
+.datepicker__select { min-height: 34px; padding: 4px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--white); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.datepicker__select:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(27, 94, 32, .18); }
+.datepicker__nav { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: var(--green); cursor: pointer; }
+.datepicker__nav:hover { background: var(--green-50); }
+.datepicker__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.datepicker__wd { padding: 4px 0; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.datepicker__day { height: 36px; border: 0; border-radius: 50%; background: none; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.datepicker__day:hover { background: var(--green-50); color: var(--green); }
+.datepicker__day.is-outside { color: var(--line-2); }
+.datepicker__day.is-today { box-shadow: inset 0 0 0 1.5px var(--green-600); color: var(--green); font-weight: 600; }
+.datepicker__day.is-selected { background: var(--green); color: var(--white); font-weight: 600; }
+.datepicker__day:focus-visible, .datepicker__nav:focus-visible, .datepicker__link:focus-visible { outline: none; box-shadow: var(--focus); }
+.datepicker__foot { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.datepicker__link { padding: 6px 10px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--green); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.datepicker__link:hover { background: var(--green-50); }
+.timelist { width: 100%; min-width: 120px; max-height: 232px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
+.timelist__opt { padding: 8px 12px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--ink); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.timelist__opt:hover { background: var(--green-50); color: var(--green); }
+.timelist__opt.is-selected { background: var(--green); color: var(--white); font-weight: 600; }
+.timelist__opt:focus-visible { outline: none; box-shadow: var(--focus); }
 /* ==========================================================================
    Adaptación a pantallas medianas y móviles
    ========================================================================== */

@@ -667,7 +667,7 @@
   });
   A.on('qr-full', () => {
     const v = S.me();
-    A.dialog({ title: 'Mi código QR', subtitle: v.name + ' · ' + v.code, body: '<div class="qr qr--full">' + window.qrSvg(v.code) + '</div><p class="center muted">Sube el brillo de tu pantalla para que se lea mejor.</p>', cancel: 'Cerrar' });
+    A.dialog({ icon: 'qr', title: 'Mi código QR', subtitle: v.name + ' · ' + v.code, body: '<div class="qr qr--full">' + window.qrSvg(v.code) + '</div><p class="center muted">Sube el brillo de tu pantalla para que se lea mejor.</p>', cancel: 'Cerrar' });
   });
   A.on('qr-download', () => {
     const v = S.me();

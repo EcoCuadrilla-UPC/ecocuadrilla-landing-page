@@ -157,7 +157,7 @@
   /** Resumen de una zona para la coordinadora (M27). */
   function showZoneSummary(zoneId) {
     const z = S.zone(zoneId);
-    A.dialog({
+    A.dialog({ icon: 'pin',
       title: z.name, subtitle: z.sector + ' · actualizado ' + A.dayTime(z.updatedAt).toLowerCase() + ' por ' + z.updatedBy,
       body: '<p class="tags">' + A.zoneBadge(z) + A.riskBadge(z.risk) + (z.status === 'No apta' ? A.badge('Actividades suspendidas', 'red') : '') + '</p>' +
         '<h3 class="card__subtitle">Riesgos</h3>' + (z.risks.length ? '<ul class="risk-list">' + z.risks.map((k) => '<li><div><b>' + esc(k.name) + '</b><small>' + esc(k.note) + '</small></div>' + A.riskBadge(k.level) + '</li>').join('') + '</ul>' : '<p class="muted">Sin riesgos registrados.</p>') +
@@ -271,7 +271,7 @@
 
   A.on('risk-add', () => {
     const z = S.zone(S.state.selectedZone);
-    A.dialog({
+    A.dialog({ icon: 'alert',
       title: 'Añadir riesgo', subtitle: z.name,
       body: U.field({ name: 'riskName', label: 'Riesgo', required: true, placeholder: 'Ej.: Rocas con crudo' }) +
         '<div class="form-grid">' + U.select({ name: 'category', label: 'Categoría', required: true, options: S.RISK_CATEGORIES, value: 'Contaminación' }) +
@@ -327,7 +327,7 @@
     const z = S.zone(S.state.selectedZone) || S.state.zones[0];
     const statusNow = ZONE_TONES[z.status] ? z.status : 'Activa';
     const riskNow = RISK_TONES[z.risk] ? z.risk : 'Medio';
-    A.dialog({
+    A.dialog({ plain: true,
       title: 'Comunicar actualización de riesgo', subtitle: 'Se notificará a coordinadores y voluntarios de la zona.', wide: true,
       body: U.select({ name: 'zoneId', label: 'Zona', value: z.id, options: S.state.zones.map((x) => [x.id, x.name]), attrs: ' data-change="comm-zone"' }) +
         '<p class="current-status" id="comm-current">' + currentText(z) + '</p>' +
@@ -423,7 +423,7 @@
   A.on('ins-edit', (el) => {
     const m = S.state.training[Number(el.dataset.m)];
     const step = m.steps[Number(el.dataset.s)];
-    A.dialog({
+    A.dialog({ icon: 'edit',
       title: 'Editar instrucción', subtitle: m.title + ' · paso ' + (Number(el.dataset.s) + 1) + ' de ' + m.steps.length,
       body: U.field({ name: 'title', label: 'Instrucción corta', required: true, value: step.title, attrs: ' maxlength="60"' }) +
         '<div class="field"><label class="field__label" for="f-text">Detalle <span aria-hidden="true">*</span></label><textarea class="input" id="f-text" name="text" rows="4" required>' + esc(step.text) + '</textarea><p class="field__msg" id="f-text-msg"></p></div>',

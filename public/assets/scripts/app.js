@@ -90,9 +90,11 @@
   function dialog(opts) {
     dialogSubmit = opts.onSubmit || null;
     dialogEl.classList.toggle('dialog--wide', !!opts.wide);
+    // Cabecera de marca (azul, como la barra superior) salvo en diálogos «plain».
+    dialogEl.classList.toggle('dialog--brand', !opts.plain);
     dialogEl.innerHTML =
       '<form class="dialog__form" method="dialog" novalidate>' +
-        '<header class="dialog__head"><div><h2 id="dialog-title">' + esc(opts.title) + '</h2>' + (opts.subtitle ? '<p>' + esc(opts.subtitle) + '</p>' : '') + '</div>' +
+        '<header class="dialog__head">' + (!opts.plain ? '<span class="dialog__icon" aria-hidden="true">' + icon(opts.icon || 'info') + '</span>' : '') + '<div class="dialog__titles"><h2 id="dialog-title">' + esc(opts.title) + '</h2>' + (opts.subtitle ? '<p>' + esc(opts.subtitle) + '</p>' : '') + '</div>' +
         '<button class="icon-btn" type="button" data-action="dialog-close" aria-label="Cerrar">' + icon('x') + '</button></header>' +
         '<div class="dialog__body">' + opts.body + '</div>' +
         ((opts.submit || opts.cancel !== false) ? '<footer class="dialog__foot">' +
