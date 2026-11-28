@@ -6,6 +6,8 @@
 .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
 
 /* ---------- Encabezado ---------- */
+/* Los enlaces del menú descuentan la cabecera fija al desplazarse */
+html { scroll-padding-top: 80px; }
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--white); border-bottom: 1px solid var(--line); }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 80px; }
 .site-nav { display: flex; align-items: center; gap: 40px; }
