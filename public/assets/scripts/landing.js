@@ -46,6 +46,4 @@
   document.querySelectorAll('[data-download]').forEach(function (button) {
     button.addEventListener('click', function () { toast('El APK para Android estará disponible al cierre del Sprint. Mientras tanto, prueba la demo web.'); });
   });
-  const teamVideo = document.querySelector('[data-team-video]');
-  if (teamVideo) teamVideo.addEventListener('click', function () { toast('El video «About the Team» se publicará junto con la entrega final.'); });
 })();
